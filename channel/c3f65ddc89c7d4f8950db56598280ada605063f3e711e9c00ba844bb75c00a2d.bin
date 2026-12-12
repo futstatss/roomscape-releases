@@ -1,0 +1,22 @@
+const legacy=localStorage.getItem("roomscape.edition")==="049"
+const [entry,style]=[["./assets/index-eQiE5V-W.js","./assets/index-C5bQmuum.css"],["./assets/index-3vR-V-QS.js","./assets/index-SfAw8a_3.css"]][Number(legacy)]
+const sheet=document.createElement("link")
+sheet.rel="stylesheet";sheet.href=style;document.head.append(sheet)
+const toggle=document.createElement("button")
+toggle.id="switchEdition"
+toggle.style.cssText="position:fixed;bottom:1.6vh;right:2vw;z-index:5;border:1px solid #86ddce45;color:#bef4e9;border-radius:20px;background:#0a1a24ed;font:600 12px Chakra,Arial;letter-spacing:0;padding:7px 13px;margin:0"
+function sync(){
+ const library=document.querySelector(".library")
+ toggle.style.display=(!library||!!document.querySelector(".updateShade,dialog[open]"))?"none":"block"
+ const en=document.documentElement.lang==="en"
+ toggle.textContent=legacy?(en?"Play 0.5.0":"Jugar a la 0.5.0"):(en?"Return to 0.4.9":"Volver a la 0.4.9")
+}
+toggle.onclick=()=>{
+ localStorage.setItem("roomscape.edition",legacy?"050":"049")
+ toggle.textContent=document.documentElement.lang==="en"?"Restart Roomscape":"Reinicia Roomscape"
+ location.reload()
+}
+document.body.append(toggle)
+new MutationObserver(sync).observe(document.getElementById("root"),{childList:true,subtree:true,attributes:true,attributeFilter:["open"]})
+sync()
+import(entry)
