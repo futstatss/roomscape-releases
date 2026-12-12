@@ -1,5 +1,5 @@
 const legacy=localStorage.getItem("roomscape.edition")==="049"
-const [entry,style]=[["./assets/index-eQiE5V-W.js","./assets/index-C5bQmuum.css"],["./assets/index-3vR-V-QS.js","./assets/index-SfAw8a_3.css"]][Number(legacy)]
+const [entry,style]=[["./assets/index-CdyO_ZGw.js","./assets/index-CtJnxZkc.css"],["./assets/index-3vR-V-QS.js","./assets/index-SfAw8a_3.css"]][Number(legacy)]
 const sheet=document.createElement("link")
 sheet.rel="stylesheet";sheet.href=style;document.head.append(sheet)
 const toggle=document.createElement("button")
@@ -9,7 +9,7 @@ function sync(){
  const library=document.querySelector(".library")
  toggle.style.display=(!library||!!document.querySelector(".updateShade,dialog[open]"))?"none":"block"
  const en=document.documentElement.lang==="en"
- toggle.textContent=legacy?(en?"Play 0.5.0":"Jugar a la 0.5.0"):(en?"Return to 0.4.9":"Volver a la 0.4.9")
+ toggle.textContent=legacy?(en?"Play 0.5.1":"Jugar a la 0.5.1"):(en?"Return to 0.4.9":"Volver a la 0.4.9")
 }
 toggle.onclick=()=>{
  localStorage.setItem("roomscape.edition",legacy?"050":"049")
