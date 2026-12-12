@@ -2,7 +2,7 @@
 
 Escape rooms en primera persona para Windows x64. Incluye las cuatro salas de Project Zero.
 
-Con la versión 0.4.7 instalada, abre Actualizaciones para recibir el contenido 0.5.3. Nuevas pantallas para los dispositivos de Contención. Para jugar en pareja, elegid la misma versión. Puedes volver a la 0.5.2 desde el menú. Ambas comparten el progreso.
+Con la versión 0.4.7 instalada, abre Actualizaciones para recibir el contenido 0.5.4. Instrumentación industrial en Contención. Para jugar en pareja, elegid la misma versión. Puedes volver a la 0.5.3 desde el menú. Ambas comparten el progreso.
 
 **[Descargar Roomscape 0.4.7](https://github.com/futstatss/roomscape-releases/releases/download/v0.4.7/Roomscape-Setup-0.4.7-x64.exe)**
 
