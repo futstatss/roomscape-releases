@@ -1,0 +1,35 @@
+name: Roomscape content
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validar archivos y publicar contenido
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          node <<'JS'
+          const fs=require('fs'), crypto=require('crypto')
+          const {body,signature}=require('./roomscape.json')
+          const key=fs.readFileSync('verify.pem')
+          if(!crypto.verify(null,Buffer.from(body),key,Buffer.from(signature,'base64'))) throw Error('Firma')
+          const {files,version}=JSON.parse(body)
+          if(!/^\d+\.\d+\.\d+$/.test(version)) throw Error('Version')
+          const names=new Set()
+          for(const [,hash,size] of files){
+            if(!/^[a-f0-9]{64}$/.test(hash))throw Error('Hash')
+            const b=fs.readFileSync('channel/'+hash+'.bin')
+            if(b.length!==size||crypto.createHash('sha256').update(b).digest('hex')!==hash)throw Error('Contenido')
+            names.add(hash)
+          }
+          if(fs.readdirSync('channel').length!==names.size)throw Error('Archivos adicionales')
+          JS
+          v=$(node -p 'JSON.parse(require("./roomscape.json").body).version')
+          gh release create "v$v" roomscape.json channel/*.bin --target "$GITHUB_SHA" --title "Roomscape $v" --notes "Abre Roomscape para actualizar. Para instalar por primera vez consulta el README."
