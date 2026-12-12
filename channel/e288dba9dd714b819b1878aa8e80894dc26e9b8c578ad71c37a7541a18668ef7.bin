@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+ <linearGradient id="edge" x2=".8" y2="1"><stop stop-color="#f0fffb"/><stop offset=".44" stop-color="#55ffdf"/><stop offset="1" stop-color="#00a0ad"/></linearGradient>
+ <linearGradient id="depth" x2="0" y2="1"><stop stop-color="#167680"/><stop offset="1" stop-color="#031323"/></linearGradient>
+ <linearGradient id="door" x2=".3" y2="1"><stop stop-color="#fffdd5"/><stop offset="1" stop-color="#ff9e38"/></linearGradient>
+</defs>
+<path fill="#04111e" stroke="#092532" stroke-width="6" d="M128 5 238 67V190L128 251 18 190V67Z"/>
+<path fill="url(#depth)" d="m128 15 98 57v109l-98 57-98-57V72Z"/>
+<path fill="url(#edge)" d="M128 8 235 69V185L172 221V195L212 172V82L128 34 44 82V172L84 195V221L21 185V69Z"/>
+<path fill="#031628" d="M128 42 204 86V169L128 213 52 169V86Z"/>
+<path fill="url(#edge)" d="M62 164V91L128 53 194 91V164L169 178V105L128 82 87 105V178Z"/>
+<path fill="url(#door)" d="M128 98 154 113V181L190 200 128 236 66 200 102 181V113Z"/>
+<path fill="#f57b34" d="m102 181 52 0 36 19-62 36-62-36Z"/>
+<path fill="#ffdc70" d="M102 181H154L173 191H83ZM83 203H173L151 216H105Z"/>
+<circle cx="128" cy="134" r="13" fill="#061326"/>
+<path fill="#061326" d="m123 136-5 28h20l-5-28Z"/>
+</svg>
