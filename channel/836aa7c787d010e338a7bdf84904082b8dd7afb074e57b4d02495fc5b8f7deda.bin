@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="./roomscape.svg" />
     <title>Roomscape</title>
-    <script type="module" crossorigin src="./assets/index-CNqwzLqV.js"></script>
+    <script type="module" crossorigin src="./assets/index-CGo_vQm3.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/react-C8w-UNLI.js">
     <link rel="modulepreload" crossorigin href="./assets/three-CVs2sz5X.js">
     <link rel="modulepreload" crossorigin href="./assets/fx-DsZVZgfd.js">
     <link rel="modulepreload" crossorigin href="./assets/physics-DpxwuBBO.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Bh1dsUpY.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Cn6Xdn2e.css">
   </head>
   <body style="background: #03090d; margin: 0; color: white">
     <div id="root">Roomscape / Iniciando…</div>

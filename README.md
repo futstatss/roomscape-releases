@@ -2,6 +2,8 @@
 
 Escape rooms en primera persona para Windows x64. Incluye las cuatro salas de Project Zero.
 
+Con la versión 0.4.7 instalada, abre el juego para recibir el contenido 0.4.8. Incluye interacción con clic, zoom con botón derecho y rueda, teclas configurables y mejoras de sonido e interfaz.
+
 **[Descargar Roomscape 0.4.7](https://github.com/futstatss/roomscape-releases/releases/download/v0.4.7/Roomscape-Setup-0.4.7-x64.exe)**
 
 Si ya tienes la versión 0.4.6, cierra el juego y usa [el parche de transición](https://github.com/futstatss/roomscape-releases/releases/download/v0.4.7/Roomscape-Update-0.4.7-x64.exe).
