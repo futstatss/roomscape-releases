@@ -2,9 +2,9 @@
 
 Escape rooms en primera persona para Windows x64. Incluye las cuatro salas de Project Zero.
 
-El instalador incluye Roomscape 0.11.5. Desde la 0.4.7 puedes actualizar dentro del juego. El deshielo de Criobanco abre únicamente la salida. Usad el código corto para grupos y actualizad todos los equipos. Se conservan las pruebas superadas. Para jugar en grupo, elegid la misma versión. En el menú puedes volver a la 0.11.4, 0.11.3, 0.11.2, 0.11.1, 0.11.0, 0.10.3 o 0.10.2 con la misma partida o a la 0.5.4 con guardado separado.
+El instalador incluye Roomscape 0.11.6. Desde la 0.4.7 puedes actualizar dentro del juego. Puedes repetir salas completadas sin perder tu partida. Usad el código corto para grupos y actualizad todos los equipos. Se conservan las pruebas superadas. Para jugar en grupo, elegid la misma versión. En el menú puedes volver a la 0.11.5, 0.11.4, 0.11.3, 0.11.2, 0.11.1, 0.11.0, 0.10.3 o 0.10.2 con la misma partida o a la 0.5.4 con guardado separado.
 
-**[Descargar Roomscape 0.11.5](https://github.com/futstatss/roomscape-releases/releases/download/v0.11.5/Roomscape-Setup-0.11.5-x64.exe)**
+**[Descargar Roomscape 0.11.6](https://github.com/futstatss/roomscape-releases/releases/download/v0.11.6/Roomscape-Setup-0.11.6-x64.exe)**
 
 Si ya tienes la versión 0.4.6, cierra el juego y usa [el parche de transición](https://github.com/futstatss/roomscape-releases/releases/download/v0.4.7/Roomscape-Update-0.4.7-x64.exe).
 
