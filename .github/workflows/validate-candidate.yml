@@ -1,0 +1,65 @@
+name: Roomscape · Validar candidato
+on:
+  workflow_dispatch:
+    inputs:
+      digest:
+        description: SHA-256 de candidate/body.json (vacío para ensayar con la versión publicada)
+        required: false
+        type: string
+permissions: {}
+jobs:
+  verify:
+    if: github.repository == 'futstatss/roomscape-releases' && github.ref == 'refs/heads/main' && github.ref_protected
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verificar firma pública y recursos
+        env:
+          EXPECTED: ${{ inputs.digest }}
+        run: |
+          node --no-addons <<'NODE'
+          const fs=require('node:fs'),c=require('node:crypto'),ok=require('node:assert/strict')
+          const key=c.createPublicKey({type:'spki',format:'der',key:Buffer.from('MCowBQYDK2VwAyEALvAzP6HnVreQ6ENeOPzR4JC7KdrW+djvPrGrFEmF950=','base64')})
+          const {body,signature}=JSON.parse(fs.readFileSync('roomscape.json','utf8'))
+          ok(c.verify(null,Buffer.from(body),key,Buffer.from(signature,'base64')))
+          const {channel,version,files}=JSON.parse(body)
+          ok(channel==='roomscape-1'&&/^\d+\.\d+\.\d+$/.test(version)&&files.length>0)
+          for(const [,hash,size] of files){
+            ok(/^[a-f0-9]{64}$/.test(hash))
+            const data=fs.readFileSync('channel/'+hash+'.bin')
+            ok(data.length===size&&c.createHash('sha256').update(data).digest('hex')===hash)
+          }
+          const raw=process.env.EXPECTED ? fs.readFileSync('candidate/body.json') : Buffer.from(body)
+          const digest=c.createHash('sha256').update(raw).digest('hex')
+          const b=JSON.parse(raw)
+          ok(raw.equals(Buffer.from(JSON.stringify(b))) && Object.keys(b).join(',')==='channel,version,es,en,files')
+          ok(b.channel===channel && typeof b.version==='string' && /^0[.]\d{1,5}[.]\d{1,5}$/.test(b.version))
+          if(process.env.EXPECTED){
+            ok(process.env.EXPECTED===digest)
+            const a=b.version.split('.').map(Number),v=version.split('.').map(Number)
+            ok(a[0]===v[0] && (a[1]>v[1] || a[1]===v[1] && a[2]>v[2]))
+          }
+          ok([b.es,b.en].every(t=>typeof t==='string'&&t.trim().length))
+          const names=new Set()
+          ok(Array.isArray(b.files))
+          for(const row of b.files){
+            ok(Array.isArray(row)&&row.length===3)
+            const [p,h,n]=row
+            ok(typeof p==='string' && /^[a-zA-Z0-9._/-]+$/.test(p) && p.split('/').every(x=>x&&!x.endsWith('.')))
+            ok(!names.has(p.toLowerCase()))
+            names.add(p.toLowerCase())
+            ok(typeof h==='string' && /^[a-f0-9]{64}$/.test(h))
+            const path='channel/'+h+'.bin'
+            ok(fs.lstatSync(path).isFile())
+            const data=fs.readFileSync(path)
+            ok(data.length===n && c.createHash('sha256').update(data).digest('hex')===h)
+          }
+          ok(names.has('index.html'))
+          const summary='Versión '+version+' → '+b.version+' · SHA-256 '+digest+' · '+b.files.length+' recursos verificados · ensayo sin firma ni publicación'
+          console.log(summary)
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+'\n')
+          NODE
