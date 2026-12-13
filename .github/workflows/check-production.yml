@@ -1,0 +1,41 @@
+name: Roomscape · Ensayo sin firma
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verify:
+    if: github.repository == 'futstatss/roomscape-releases' && github.ref == 'refs/heads/main' && github.ref_protected
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verificar firma pública y recursos
+        run: |
+          node --no-addons <<'NODE'
+          const fs=require('node:fs'),c=require('node:crypto'),ok=require('node:assert/strict')
+          const key=c.createPublicKey({type:'spki',format:'der',key:Buffer.from('MCowBQYDK2VwAyEALvAzP6HnVreQ6ENeOPzR4JC7KdrW+djvPrGrFEmF950=','base64')})
+          const {body,signature}=JSON.parse(fs.readFileSync('roomscape.json','utf8'))
+          ok(c.verify(null,Buffer.from(body),key,Buffer.from(signature,'base64')))
+          const {channel,version,files}=JSON.parse(body)
+          ok(channel==='roomscape-1'&&/^\d+\.\d+\.\d+$/.test(version)&&files.length>0)
+          for(const [,hash,size] of files){
+            ok(/^[a-f0-9]{64}$/.test(hash))
+            const data=fs.readFileSync('channel/'+hash+'.bin')
+            ok(data.length===size&&c.createHash('sha256').update(data).digest('hex')===hash)
+          }
+          const summary='Versión '+version+' · '+files.length+' recursos verificados · ensayo sin firma ni publicación'
+          console.log(summary)
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+'\n')
+          NODE
+  approval:
+    name: Comprobar aprobación sin secretos
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - run: echo "Aprobación recibida. No se ha firmado ni publicado nada."
