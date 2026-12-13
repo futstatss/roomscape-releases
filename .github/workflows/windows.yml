@@ -17,7 +17,19 @@ jobs:
           node-version: 22
       - name: Preparar distribución
         run: |
+          set -eu
           tar xzf windows.tar.gz
+          cmp desktop/verify.pem verify.pem
+          node <<'JS'
+          const fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path')
+          const m=require('./desktop/updates.cjs').verify(require('./roomscape.json'))
+          for(const [name,hash,size] of m.files){
+            const data=fs.readFileSync('channel/'+hash+'.bin')
+            if(data.length!==size||crypto.createHash('sha256').update(data).digest('hex')!==hash)throw Error(name)
+            fs.mkdirSync(path.dirname('dist/'+name),{recursive:true})
+            fs.writeFileSync('dist/'+name,data)
+          }
+          JS
           npm install --ignore-scripts --no-audit --no-fund resedit@2.0.3 pe-library@1.0.1
           sudo apt-get update -qq
           sudo apt-get install -y nsis
@@ -26,13 +38,15 @@ jobs:
           unzip -q electron.zip -d electron
           node desktop/build.mjs electron
           makensis -V2 desktop/setup.nsi
-          makensis -V2 -DPATCH desktop/setup.nsi
+
           for file in release/*.exe; do 7z t "$file"; done
+          7z x -y -ocheck release/Roomscape-Setup-*.exe >/dev/null
+          diff -qr dist check/resources/app/dist
+          node -e 'if(require("./check/resources/app/package.json").version!==JSON.parse(require("./roomscape.json").body).version)throw Error("Version")'
           cd release && sha256sum *.exe > SHA256SUMS.txt
       - name: Publicar
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           v=$(node -p 'JSON.parse(require("./roomscape.json").body).version')
-          gh release upload "v$v" release/*.exe release/SHA256SUMS.txt roomscape.json channel/*.bin --clobber
-          gh release edit "v$v" --draft=false --latest --notes "Instala Setup o, desde 0.4.6, usa Update con el juego cerrado. A partir de ahora puedes actualizar el contenido desde Roomscape. Los archivos .bin son de uso interno. Ejecutables sin firma Authenticode."
+          gh release upload "v$v" release/*.exe release/SHA256SUMS.txt
