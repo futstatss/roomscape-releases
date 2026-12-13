@@ -1,11 +1,11 @@
-const ids=["060","102","054"],index=Math.max(0,ids.indexOf(localStorage.getItem("roomscape.edition")))
-const [entry,style]=[["./assets/index-DubZam98.js","./assets/index-CWep9gtC.css"],["./assets/index-eXW2j_iQ.js","./assets/index-CWep9gtC.css"],["./assets/index-8SuZWjd4.js","./assets/index-CtJnxZkc.css"]][Number(index)]
+const ids=["060","103","102","054"],index=Math.max(0,ids.indexOf(localStorage.getItem("roomscape.edition")))
+const [entry,style]=[["./assets/index-C-MxiCbj.js","./assets/index-BUuV0AEj.css"],["./assets/index-DubZam98.js","./assets/index-CWep9gtC.css"],["./assets/index-eXW2j_iQ.js","./assets/index-CWep9gtC.css"],["./assets/index-8SuZWjd4.js","./assets/index-CtJnxZkc.css"]][Number(index)]
 const sheet=document.createElement("link")
 sheet.rel="stylesheet";sheet.href=style;document.head.append(sheet)
 const toggle=document.createElement("select")
 toggle.id="switchEdition"
 toggle.style.cssText="position:fixed;bottom:1.6vh;right:2vw;z-index:5;border:1px solid #86ddce45;color:#bef4e9;border-radius:20px;background:#0a1a24ed;font:600 12px Chakra,Arial;letter-spacing:0;padding:7px 13px;margin:0"
-;["0.10.3","0.10.2","0.5.4"].forEach((v,i)=>toggle.add(new Option("Roomscape "+v,ids[i],false,i===index)))
+;["0.11.0","0.10.3","0.10.2","0.5.4"].forEach((v,i)=>toggle.add(new Option("Roomscape "+v,ids[i],false,i===index)))
 function sync(){
  const library=document.querySelector(".library")
  toggle.style.display=(!library||!!document.querySelector(".updateShade,dialog[open]"))?"none":"block"
