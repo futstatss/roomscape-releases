@@ -32,7 +32,7 @@
         <path class="light" stroke="#74ffe3" stroke-width="5" d="M-57 33V-33L0-66 57-33V33L0 66Z M-38 22V-22L0-44 38-22V22"/>
         <path fill="#ffc676" stroke="none" d="M-5 3a13 13 0 1 1 10 0L10 25H-10Z"/>
       </svg>
-      <div class="rail"></div><span>CARGANDO</span>
+      <div class="rail"></div><span>&#160;</span>
     </div>
   <script type="module" src="./edition.js"></script></body>
 </html>
