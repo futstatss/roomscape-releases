@@ -1,0 +1,22 @@
+const ids=["060","1136","1135","1134","1133","1132","1131","1130","1129","1128","1127","1126","1125","1124","1123","1122","1121","1120","1119","1118","1117","1116","1115","1114","1113","1112","1111","1110","119","118","117","116","115","114","113","112","111","110","103","102","054"],index=Math.max(0,ids.indexOf(localStorage.getItem("roomscape.edition")))
+const [entry,style]=[["./assets/index-BX9W7v5v.js","./assets/index-p6k4ee8A.css"],["./assets/index-DM3tO0FY.js","./assets/index-p6k4ee8A.css"],["./assets/index-CjWaQSj0.js","./assets/index-p6k4ee8A.css"],["./assets/index-BdNocjOc.js","./assets/index-p6k4ee8A.css"],["./assets/index-DBbouSif.js","./assets/index-p6k4ee8A.css"],["./assets/index-BdIMFLu3.js","./assets/index-p6k4ee8A.css"],["./assets/index-FImfPZ7G.js","./assets/index-p6k4ee8A.css"],["./assets/index-MadbLkuA.js","./assets/index-p6k4ee8A.css"],["./assets/index-B4lO7lWz.js","./assets/index-p6k4ee8A.css"],["./assets/index-BWmCTPqg.js","./assets/index-BRWNdSm5.css"],["./assets/index-C8lGtOJl.js","./assets/index-BRWNdSm5.css"],["./assets/index-x0UjE53Y.js","./assets/index-BRWNdSm5.css"],["./assets/index-CGmc1hJ3.js","./assets/index-BRWNdSm5.css"],["./assets/index-B4UUKJbW.js","./assets/index-BRWNdSm5.css"],["./assets/index-BdDKgKtL.js","./assets/index-BRWNdSm5.css"],["./assets/index-cdBIVZSg.js","./assets/index-BRWNdSm5.css"],["./assets/index-BLWXGhG0.js","./assets/index-BRWNdSm5.css"],["./assets/index-0OkaLwEJ.js","./assets/index-BRWNdSm5.css"],["./assets/index-CAjuC2qM.js","./assets/index-BRWNdSm5.css"],["./assets/index-B2a9rtxj.js","./assets/index-BRWNdSm5.css"],["./assets/index-DWOqjcOy.js","./assets/index-6lf_mEog.css"],["./assets/index-DxUcLNY5.js","./assets/index-6lf_mEog.css"],["./assets/index-BLYWcCrj.js","./assets/index-Dk_MX0ib.css"],["./assets/index-Doa3RuMU.js","./assets/index-Db86C2qR.css"],["./assets/index-CTGROQyJ.js","./assets/index-B8YM1myb.css"],["./assets/index-D41NO1Xh.js","./assets/index-B8YM1myb.css"],["./assets/index-UV3YBBgP.js","./assets/index-BVtzHmYd.css"],["./assets/index-9dWEow6G.js","./assets/index-BVtzHmYd.css"],["./assets/index-mvu-6kBY.js","./assets/index-BYN1zRtz.css"],["./assets/index-BCnxprLA.js","./assets/index-BwHXD9cb.css"],["./assets/index-BgFlhnFi.js","./assets/index--TeAl_-H.css"],["./assets/index-n81cqdfF.js","./assets/index-CZj0-X81.css"],["./assets/index-GCPWgc-S.js","./assets/index-Ckkojfoj.css"],["./assets/index-cdRL7rdA.js","./assets/index-Ckkojfoj.css"],["./assets/index--PnTIs_4.js","./assets/index-5aTOLRih.css"],["./assets/index-DpYv5ccL.js","./assets/index-5aTOLRih.css"],["./assets/index-CN-lzABb.js","./assets/index-BUuV0AEj.css"],["./assets/index-C-MxiCbj.js","./assets/index-BUuV0AEj.css"],["./assets/index-DubZam98.js","./assets/index-CWep9gtC.css"],["./assets/index-eXW2j_iQ.js","./assets/index-CWep9gtC.css"],["./assets/index-8SuZWjd4.js","./assets/index-CtJnxZkc.css"]][Number(index)]
+const sheet=document.createElement("link")
+sheet.rel="stylesheet";sheet.href=style;document.head.append(sheet)
+const toggle=document.createElement("select")
+toggle.id="switchEdition"
+toggle.style.cssText="position:fixed;bottom:1.6vh;right:2vw;z-index:5;border:1px solid #86ddce45;color:#bef4e9;border-radius:20px;background:#0a1a24ed;font:600 12px Chakra,Arial;letter-spacing:0;padding:7px 13px;margin:0"
+;["0.11.37","0.11.36","0.11.35","0.11.34","0.11.33","0.11.32","0.11.31","0.11.30","0.11.29","0.11.28","0.11.27","0.11.26","0.11.25","0.11.24","0.11.23","0.11.22","0.11.21","0.11.20","0.11.19","0.11.18","0.11.17","0.11.16","0.11.15","0.11.14","0.11.13","0.11.12","0.11.11","0.11.10","0.11.9","0.11.8","0.11.7","0.11.6","0.11.5","0.11.4","0.11.3","0.11.2","0.11.1","0.11.0","0.10.3","0.10.2","0.5.4"].forEach((v,i)=>toggle.add(new Option("Roomscape "+v,ids[i],false,i===index)))
+function sync(){
+ const library=document.querySelector(".library")
+ toggle.style.display=(!library||!!document.querySelector(".updateShade,dialog[open]"))?"none":"block"
+ const en=document.documentElement.lang==="en"
+ toggle.setAttribute("aria-label",en?"Game version":"Versión del juego")
+}
+toggle.onchange=()=>{
+ localStorage.setItem("roomscape.edition",toggle.value)
+ location.reload()
+}
+document.body.append(toggle)
+new MutationObserver(sync).observe(document.getElementById("root"),{childList:true,subtree:true,attributes:true,attributeFilter:["open"]})
+sync()
+import(entry)
