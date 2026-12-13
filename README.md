@@ -1,10 +1,10 @@
 # Roomscape
 
-Escape rooms en primera persona para Windows x64. Incluye las cuatro salas de Project Zero.
+Escape rooms en primera persona para Windows x64. Incluye las cuatro salas de Project Zero y un avance individual de El sello de Anubis al completarlo.
 
-El instalador incluye Roomscape 0.11.11. Desde la 0.4.7 puedes actualizar dentro del juego. Puedes repetir salas completadas sin perder tu partida. Usad el código corto para grupos y actualizad todos los equipos. Se conservan las pruebas superadas. Para jugar en grupo, elegid la misma versión. En el menú puedes volver a la 0.11.10, 0.11.9, 0.11.8, 0.11.7, 0.11.6, 0.11.5, 0.11.4, 0.11.3, 0.11.2, 0.11.1, 0.11.0, 0.10.3 o 0.10.2 con la misma partida o a la 0.5.4 con guardado separado.
+El instalador incluye Roomscape 0.11.12. Desde la 0.4.7 puedes actualizar dentro del juego. Puedes repetir salas completadas sin perder tu partida. Usad el código corto para grupos y actualizad todos los equipos. Se conservan las pruebas superadas. Para jugar en grupo, elegid la misma versión. En el menú puedes volver a la 0.11.11, 0.11.10, 0.11.9, 0.11.8, 0.11.7, 0.11.6, 0.11.5, 0.11.4, 0.11.3, 0.11.2, 0.11.1, 0.11.0, 0.10.3 o 0.10.2 con la misma partida o a la 0.5.4 con guardado separado.
 
-**[Descargar Roomscape 0.11.11](https://github.com/futstatss/roomscape-releases/releases/download/v0.11.11/Roomscape-Setup-0.11.11-x64.exe)**
+**[Descargar Roomscape 0.11.12](https://github.com/futstatss/roomscape-releases/releases/download/v0.11.12/Roomscape-Setup-0.11.12-x64.exe)**
 
 Si ya tienes la versión 0.4.6, cierra el juego y usa [el parche de transición](https://github.com/futstatss/roomscape-releases/releases/download/v0.4.7/Roomscape-Update-0.4.7-x64.exe).
 
