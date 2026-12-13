@@ -2,6 +2,14 @@ name: Roomscape · Firmar y publicar contenido
 on:
   workflow_dispatch:
     inputs:
+      revision:
+        description: Commit completo de main para validar o publicar
+        required: true
+        type: string
+      test_key:
+        description: Comprobar la clave sin publicar ni emitir una firma de actualización
+        type: boolean
+        default: false
       publish:
         type: boolean
         description: Firmar y publicar tras aprobación
@@ -14,15 +22,27 @@ permissions: {}
 concurrency: roomscape-content
 jobs:
   verify:
-    if: github.repository == 'futstatss/roomscape-releases' && github.ref == 'refs/heads/main' && github.ref_protected
+    if: github.repository == 'futstatss/roomscape-releases' && github.ref == 'refs/heads/firma' && (github.ref_protected || (!inputs.publish && !inputs.test_key))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {contents: read}
     outputs:
       payload: ${{ steps.check.outputs.payload }}
     steps:
+      - name: Exigir revisión actual de main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REV: ${{ inputs.revision }}
+          TEST: ${{ inputs.test_key }}
+          LIVE: ${{ inputs.publish }}
+        run: |
+          set -eu
+          [[ "$REV" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$TEST" != true || "$LIVE" != true ]]
+          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "$REV"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ inputs.revision }}
           persist-credentials: false
       - id: check
         env:
@@ -79,7 +99,7 @@ jobs:
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+'\n')
           NODE
   sign:
-    if: inputs.publish
+    if: inputs.publish || inputs.test_key
     needs: verify
     environment: production
     runs-on: ubuntu-latest
@@ -90,6 +110,7 @@ jobs:
     steps:
       - id: sign
         env:
+          TEST: ${{ inputs.test_key }}
           PEM: ${{ secrets.ROOMSCAPE_ED25519 }}
           PAYLOAD: ${{ needs.verify.outputs.payload }}
           DIGEST: ${{ inputs.digest }}
@@ -98,24 +119,29 @@ jobs:
           const c=require('node:crypto'),fs=require('node:fs')
           try {
             const raw=Buffer.from(process.env.PAYLOAD,'base64')
-            if(!raw.length || c.createHash('sha256').update(raw).digest('hex')!==process.env.DIGEST) throw Error()
+            const test=process.env.TEST==="true"
+            if(!test && (!raw.length || c.createHash('sha256').update(raw).digest('hex')!==process.env.DIGEST)) throw Error()
             const key=c.createPrivateKey(process.env.PEM)
             delete process.env.PEM
             const pub=c.createPublicKey(key).export({format:'der',type:'spki'})
             if(pub.toString('base64')!=='MCowBQYDK2VwAyEALvAzP6HnVreQ6ENeOPzR4JC7KdrW+djvPrGrFEmF950=') throw Error()
-            const sig=c.sign(null,raw,key)
+            const message=test?Buffer.from('Roomscape signing test v1'):raw
+            const sig=c.sign(null,message,key)
+            if(!c.verify(null,message,c.createPublicKey(key),sig)) throw Error()
+            if(test){console.log('Clave original verificada sin publicar');process.exit(0)}
             fs.appendFileSync(process.env.GITHUB_OUTPUT,'signature='+sig.toString('base64')+'\n')
           } catch { console.error('Firma rechazada. Revisar secreto y candidato.'); process.exitCode=1 }
           NODE
   distribute:
     needs: [verify, sign]
-    if: always() && !cancelled() && needs.verify.result == 'success' && ((inputs.publish && needs.sign.result == 'success') || (!inputs.publish && needs.sign.result == 'skipped' && !inputs.digest))
+    if: always() && !inputs.test_key && !cancelled() && needs.verify.result == 'success' && ((inputs.publish && needs.sign.result == 'success') || (!inputs.publish && needs.sign.result == 'skipped' && !inputs.digest))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions: {contents: write}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ inputs.revision }}
           persist-credentials: false
       - id: prepare
         env:
@@ -146,11 +172,12 @@ jobs:
           NODE
       - if: inputs.publish
         env:
+          REV: ${{ inputs.revision }}
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.prepare.outputs.version }}
         run: |
           set -euo pipefail
-          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
+          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "$REV"
           test "$(gh api repos/$GITHUB_REPOSITORY/releases/latest --jq .tag_name)" = "v$(git show HEAD:roomscape.json | node -p 'JSON.parse(JSON.parse(require("fs").readFileSync(0)).body).version')"
           git add -u -- roomscape.json channel
           git rm -- candidate/body.json
