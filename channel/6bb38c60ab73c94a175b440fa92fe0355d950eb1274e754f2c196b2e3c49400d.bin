@@ -1,19 +1,19 @@
-const legacy=localStorage.getItem("roomscape.edition")==="054"
-const [entry,style]=[["./assets/index-eXW2j_iQ.js","./assets/index-CWep9gtC.css"],["./assets/index-8SuZWjd4.js","./assets/index-CtJnxZkc.css"]][Number(legacy)]
+const ids=["060","102","054"],index=Math.max(0,ids.indexOf(localStorage.getItem("roomscape.edition")))
+const [entry,style]=[["./assets/index-DubZam98.js","./assets/index-CWep9gtC.css"],["./assets/index-eXW2j_iQ.js","./assets/index-CWep9gtC.css"],["./assets/index-8SuZWjd4.js","./assets/index-CtJnxZkc.css"]][Number(index)]
 const sheet=document.createElement("link")
 sheet.rel="stylesheet";sheet.href=style;document.head.append(sheet)
-const toggle=document.createElement("button")
+const toggle=document.createElement("select")
 toggle.id="switchEdition"
 toggle.style.cssText="position:fixed;bottom:1.6vh;right:2vw;z-index:5;border:1px solid #86ddce45;color:#bef4e9;border-radius:20px;background:#0a1a24ed;font:600 12px Chakra,Arial;letter-spacing:0;padding:7px 13px;margin:0"
+;["0.10.3","0.10.2","0.5.4"].forEach((v,i)=>toggle.add(new Option("Roomscape "+v,ids[i],false,i===index)))
 function sync(){
  const library=document.querySelector(".library")
  toggle.style.display=(!library||!!document.querySelector(".updateShade,dialog[open]"))?"none":"block"
  const en=document.documentElement.lang==="en"
- toggle.textContent=legacy?(en?"Play 0.10.2":"Jugar a la 0.10.2"):(en?"Return to 0.5.4":"Volver a la 0.5.4")
+ toggle.setAttribute("aria-label",en?"Game version":"Versión del juego")
 }
-toggle.onclick=()=>{
- localStorage.setItem("roomscape.edition",legacy?"060":"054")
- toggle.textContent=document.documentElement.lang==="en"?"Restart Roomscape":"Reinicia Roomscape"
+toggle.onchange=()=>{
+ localStorage.setItem("roomscape.edition",toggle.value)
  location.reload()
 }
 document.body.append(toggle)
