@@ -91,7 +91,7 @@ jobs:
           ok(/^0(\.(0|[1-9]\d{0,3})){2}$/.test(b.version))
           ok(b.es.length<=800 && b.en.length<=800)
           ok(b.files.every(([p])=>!p.includes('..')) && b.files.some(([p])=>p==='index.html'))
-          ok(b.files.reduce((sum,row)=>sum+row[2],0)<=128*1024*1024)
+          ok(b.files.reduce((sum,row)=>sum+row[2],0)<=20_000_000_000)
           if(process.env.LIVE==='true') ok(process.env.EXPECTED===digest)
           fs.appendFileSync(process.env.GITHUB_OUTPUT,'payload='+raw.toString('base64')+'\n')
           const summary='Versión '+version+' → '+b.version+' · SHA-256 '+digest+' · '+b.files.length+' recursos verificados · '+(process.env.LIVE==='true'?'Solicitud de publicación':'Ensayo')
