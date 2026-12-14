@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+ <linearGradient id="edge" x2=".8" y2="1"><stop stop-color="#f0fffb"/><stop offset=".44" stop-color="#55ffdf"/><stop offset="1" stop-color="#00a0ad"/></linearGradient>
+ <linearGradient id="depth" x2="0" y2="1"><stop stop-color="#167680"/><stop offset="1" stop-color="#031323"/></linearGradient>
+ <linearGradient id="door" x2=".3" y2="1"><stop stop-color="#fffdd5"/><stop offset="1" stop-color="#ff9e38"/></linearGradient>
+</defs>
+<circle cx="128" cy="128" r="124" fill="#04111e"/>
+<circle cx="128" cy="128" r="113" fill="url(#depth)" stroke="url(#edge)" stroke-width="15"/>
+<circle cx="128" cy="128" r="100" fill="#031628"/>
+<circle cx="128" cy="128" r="95" fill="url(#edge)"/>
+<g stroke="#031628" stroke-width="10" fill="none" stroke-linejoin="miter">
+<path transform="rotate(30 128 128)" d="M128 30V43L134 49 122 61 128 67V86"/>
+<path transform="rotate(90 128 128)" d="M128 30V43L122 49 134 61 128 67V86"/>
+<path transform="rotate(150 128 128)" d="M128 30V43L134 49 122 61 128 67V86"/>
+<path transform="rotate(210 128 128)" d="M128 30V43L122 49 134 61 128 67V86"/>
+<path transform="rotate(270 128 128)" d="M128 30V43L134 49 122 61 128 67V86"/>
+<path transform="rotate(330 128 128)" d="M128 30V43L122 49 134 61 128 67V86"/>
+</g>
+<path fill="#031628" d="M128 75 174 101.5V154.5L128 181 82 154.5V101.5Z"/>
+<g fill="#063345"><g transform="rotate(0 128 128)"><path d="M128 46 138 57 128 68 118 57Z"/></g>
+<g transform="rotate(60 128 128)"><path d="M128 46 138 57 128 68 118 57Z"/></g>
+<g transform="rotate(120 128 128)"><path d="M128 46 138 57 128 68 118 57Z"/></g>
+<g transform="rotate(180 128 128)"><path d="M128 46 138 57 128 68 118 57Z"/></g>
+<g transform="rotate(240 128 128)"><path d="M128 46 138 57 128 68 118 57Z"/></g>
+<g transform="rotate(300 128 128)"><path d="M128 46 138 57 128 68 118 57Z"/></g>
+</g>
+<path fill="url(#door)" d="M128 86 165 107V149L128 170 91 149V107Z"/>
+<path fill="#061326" d="M121 130a13 13 0 1 1 14 0l5 20h-24Z"/>
+</svg>
